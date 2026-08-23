@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+		<meta charset="UTF-8">
+		<meta name="robots" content="noindex">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Video || Gracie Lovelight</title>
+		<link rel="stylesheet" type="text/css" href="./assets/styles/video.css">
+        <link rel="icon" sizes="32x32" href="./assets/brand_assets/images/icons/256-as-logo.ico" crossorigin="anonymous">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+		<meta name="referrer" content="strict-origin-when-cross-origin">
+        <meta name="author" content="Gracie Lovelight">
+        <meta name="description" content="Welcome to Gracie's GitHub Page!">
+
+		<!-- Open Graph Protocol implementation -->
+        <meta property="og:site_name" content="Gracie Lovelight">
+        <meta property="og:title" content="Video || Gracie Lovelight">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:description" content="Welcome to Gracie's GitHub Page!">
+        <meta property="og:url" content="https://gracielovelight.github.io/">
+        <meta property="og:image" content="./assets/brand_assets/images/logos/as-logo_v2.2.png" crossorigin="anonymous">
+        <meta property="twitter:url" content="https://gracielovelight.github.io/">
+    </head>
+    <body onload="console.log('Welcome to Gracie\'s homepage!');">
+		<main>
+			<p class="invis">
+				We're So Barrack...
+			</p>
+
+			<div class="player">
+				<video id="selectedVideo" controls>
+					<source
+					id="mp4-video"
+					src=""
+					type="video/mp4">
+					<source
+					id="webm-video"
+					src=""
+					type="video/webm">
+				</video>
+
+				<div id="toggleControls" class="controls">
+					<button
+						class="play"
+						type="button"
+						data-icon="P"
+						aria-label="play pause toggle">
+					</button>
+
+					<button
+						class="stop"
+						type="button"
+						data-icon="S"
+						aria-label="stop">
+					</button>
+
+					<div class="timer">
+						<div></div>
+						<span>00:00</span>
+					</div>
+
+					<button
+						class="rwd"
+						type="button"
+						data-icon="B"
+						aria-label="rewind">
+					</button>
+
+					<button
+						class="fwd"
+						type="button"
+						data-icon="F"
+						aria-label="fast forward">
+					</button>
+				</div>
+			</div>
+		</main>
+		<footer id="footer">
+			<p>
+				Portions of the code was grabbed from <a href="https://studio.blender.org/films/sintel/">studio.blender.org/films/sintel/</a>!
+			</p>
+		</footer>
+        <script src="./assets/scripts/video_player.js"></script>
+    </body>
+</html>

@@ -1,3 +1,44 @@
+console.log(`------------------`);
+console.log(`Start of script...`);
+console.log(`------------------`);
+console.log(``);
+
+const lNone = `None`;
+const lGeneric = `Generic`;
+const lIntro = `intro`;
+const lOutro = `outro`;
+const lCTA = `cta`;
+const lCallToAction = `Call To Action`;
+const lDefaultOBS = `obs_default`;
+const lSeason = `Season`;
+
+// c = Character:
+
+const cSlashF = `/`; // F = Forward
+
+const rootUrl = window.location.origin;
+console.log(`Root Url:`, rootUrl);
+
+// To allow all of the example video URLs to be used locally.
+let rootUrlIncludesLH = rootUrl.toString().includes(`localhost`); // LH = localhost
+
+let videoUrl = `video`;
+if (rootUrlIncludesLH === true) {
+    videoUrl += `.html`;
+}
+
+const lUrlExample1 = `${rootUrl}/${videoUrl}?$video=stinger_right&video_variant=sizzle_season&file_ext=webm&want_controls=0&want_autoplay=1&want_loop=0&want_scrolling=0&want_footer=0`;
+
+const lUrlExample2 = `${rootUrl}/${videoUrl}?video=cta&video_variant=generic&file_ext=webm&want_controls=0&want_autoplay=1&want_loop=0&want_scrolling=0&want_footer=0`;
+
+console.log(`------------------`);
+console.log(`URL Examples:`);
+console.log(`------------------`);
+console.log(`- Url Example 1: ${lUrlExample1}`);
+console.log(`- Url Example 2: ${lUrlExample2}`);
+console.log(`------------------`);
+console.log(``);
+
 const media = document.querySelector("video");
 const controls = document.querySelector(".controls");
 
@@ -13,8 +54,6 @@ const timerBar = document.querySelector(".timer div");
 media.removeAttribute("controls");
 
 const urlParams = new URLSearchParams(window.location.search);
-
-const rootUrl = window.location.origin;
 
 const showControlsParam = urlParams.get('want_controls') || '1'; // Toggles On/Off the media controls using either the numbers "1" ("ON") or "0" (OFF)
 
@@ -69,23 +108,6 @@ if (scrollValue === '0') {
     console.log('Scrolling has been toggled ON.');
 }
 
-const videoKey = urlParams.get('video') || 'obs_default'; // Swaps the video's source.
-
-const currentSeason = urlParams.get('current_season') || 'sizzle_season'; // Swaps between Seasons.
-
-if (urlParams.has('video') && urlParams.get('video').includes(' ')) {
-    const cleanValue = urlParams.get('video').replaceAll(' ', '_');
-    urlParams.set('video', cleanValue);
-    console.log("Updated value:", cleanValue);
-}
-
-const seasonMapName = {
-	'fresh_season': 'Spring',
-	'sizzle_season': 'Summer',
-	'drizzle_season': 'Autumn',
-    'chill_season': 'Winter',
-};
-
 // Map the custom string value to an actual video file URL
 const videoMap = {
 	'intro': 'intro',
@@ -97,6 +119,7 @@ const videoMap = {
     'obs_default': 'browser-source',
     'stinger_left': 'ink_transition_left',
     'stinger_right': 'ink_transition_right',
+    'cta': 'call_to_action',
 };
 
 const videoMapDir = {
@@ -108,92 +131,297 @@ const videoMapDir = {
     'obs_default': 'https://obsproject.com/',
     'stinger_left': 'assets/media/videos/stingers/ink_transitions/transition_left/',
     'stinger_right': 'assets/media/videos/stingers/ink_transitions/transition_right/',
+    'cta': 'assets/media/videos/cta/',
 };
 
-const videoMapName = {
+const paramKeyName = {
+    'obs_default': 'OBS Default',
 	'intro': 'Intro',
 	'starting_soon': 'Starting Soon',
 	'intro_starting_soon': 'Intro + Starting Soon',
+	'brb': 'Be Right Back',
+	'brb_bathroom': 'Bathroom Break',
+	'brb_food': 'Food Break',
 	'outro': 'Outro',
-    'obs_default': 'OBS Default',
+	'fresh_season': 'Spring',
+	'fresh_season': 'Fresh Season',
+    'fresh_season_stinger_left': '(Left) Fresh Season Stinger',
+    'fresh_season_stinger_right': '(Right) Fresh Season Stinger',
+	'sizzle_season': 'Summer',
+	'sizzle_season': 'Sizzle Season',
+    'sizzle_season_stinger_left': '(Left) Sizzle Season Stinger',
+    'sizzle_season_stinger_right': '(Right) Sizzle Season Stinger',
+	'drizzle_season': 'Autumn',
+	'drizzle_season': 'Drizzle Season',
+    'drizzle_season_stinger_left': '(Left) Drizzle Season Stinger',
+    'drizzle_season_stinger_right': '(Right) Drizzle Season Stinger',
+    'chill_season': 'Winter',
+    'chill_season': 'Chill Season',
+    'chill_season_stinger_left': '(Left) Chill Season Stinger',
+    'chill_season_stinger_right': '(Right) Chill Season Stinger',
     'stinger_left': '(Left) Stinger',
     'stinger_right': '(Right) Stinger',
-    'fresh_season_stinger_left': '(Left) Spring Stinger',
-    'fresh_season_stinger_right': '(Right) Spring Stinger',
-    'sizzle_season_stinger_left': '(Left) Summer Stinger',
-    'sizzle_season_stinger_right': '(Right) Summer Stinger',
-    'drizzle_season_stinger_left': '(Left) Autumn Stinger',
-    'drizzle_season_stinger_right': '(Right) Autumn Stinger',
-    'chill_season_stinger_left': '(Left) Winter Stinger',
-    'chill_season_stinger_right': '(Right) Winter Stinger',
+	'video_variant': 'Video Variant',
+	'cta': `${lCallToAction}`,
+	'cta_generic': `${lGeneric} ${lCallToAction}`,
 };
+
+const paramMapName = {
+	'video': `Video`,
+	'video_variant': `Video Variant`,
+	'is_celebration': `Is Celebration Time`,
+	'want_controls': `Want Controls`,
+	'want_autoplay': `Want Autoplay`,
+	'want_loop': `Want Loop`,
+	'want_scrolling': `Want Scrolling`,
+	'want_footer': `Want Footer`,
+};
+
+const videoKN = `video`; // KN = Key Name
+let videoKey = urlParams.get(`${videoKN}`) || `obs_default`; // Swaps the video's source.
+console.log(`The "${videoKN}" is set to:`, videoKey);
+
+const fileExtType = urlParams.get('file_ext') || `mp4`;
+
+const isCelebrationTimeKN = `is_celebration`; // KN = Key Name
+let isCelebrationTimeExists = urlParams.has(`${isCelebrationTimeKN}`); // Checks if is celebration parameter has been entered.
+let isCelebrationTime = false;
+if (isCelebrationTimeExists === true) {
+    isCelebrationTime = urlParams.get(`${isCelebrationTimeKN}`);
+} else {
+    isCelebrationTimeExists = true;
+}
+console.log(`The "${isCelebrationTimeKN}" is set to:`, isCelebrationTime);
+
+const videoVariantKN = `video_variant`; // KN = Key Name
+let videoVariant = urlParams.get(`${videoVariantKN}`) || `${lNone}`; // Swaps between videos.
+console.log(`The "${paramKeyName[videoVariantKN]}" is set to:`, videoVariant);
+
+if (urlParams.has(`${videoKN}`) && urlParams.get(`${videoKN}`).includes(' ')) {
+    const cleanValue = urlParams.get(`${videoKN}`).replaceAll(' ', '_');
+    urlParams.set(`${videoKN}`, cleanValue);
+    console.log("Updated value:", cleanValue);
+}
 
 const celebrationVideos = ["intro", "starting_soon", "intro_starting_soon"];
 
+const seasonNames = ["fresh_season", "sizzle_season", "drizzle_season", "chill_season"];
+
 const seasonalVideos = ["intro", "starting_soon", "intro_starting_soon", "outro", "stinger_left", "stinger_right"];
+
+const introVideos = ["version_1", "nebulean", "modern_cretaceous", "carina_lagoon_nebula", "under_new_management", "splatoon_1_10th_anniversary", "grand_festival_stream", "generic"];
 
 const brbVideos = ["bathroom_break", "food_break"];
 
+const outroVideos = ["toony_orange_cityscape_destios", "elevator_recommendations_destios", "glitchy_destios", "toony_recommendations_destios", "pillars_of_creation_destios", "jazzy_cretaceous_destios", "wave_goodbye_destios", "wave_goodbye_aurora", "time_to_stop", "beach_modern_cretaceous", "beach_double_trouble", "the_last_goodbye", "dreaming_of_a_rick_roll", "dreaming_of_us", "dou_on_summer_nights_25", "dou_on_summer_nights_25_without_post_credit", "dou_on_summer_nights_25_with_post_credit", "dreaming_of_a_haunting", "dreaming_of_a_haunting_downpitched", "dou_in_the_warmth", "generic"];
+
+const videoTypes = ["intro", "starting_soon", "intro_starting_soon", "outro", "stinger_left", "stinger_right", "cta"];
+
+const videoVariants = ["fresh_season", "sizzle_season", "drizzle_season", "chill_season", "generic"];
+
+const ctaVideoNames = ["cta_generic"];
+
+const videoOthers = ["obs_default"];
+
+console.log(`The "${videoKey}" is set to:`, videoMap[videoKey]);
+
 if (videoKey && videoMap[videoKey]) {
     const videoKeyOG = videoKey;
+    console.log('(OG) Video Key:', videoKeyOG);
 
+    const videoVariantOG = videoVariant;
+
+    const videoSource = document.getElementById(`${fileExtType}-video`);
     const videoSourceMP4 = document.getElementById('mp4-video');
+	const videoSourceMOV = document.getElementById('mov-video');
 	const videoSourceWebM = document.getElementById('webm-video');
 	const videoElement = document.getElementById('selectedVideo');
 
-    console.log('Current Season:', currentSeason);
-    let seasonName = seasonMapName[currentSeason];
+    let videoName = paramKeyName[videoKey];
+    console.log('Video Name:', videoName);
 
-    let videoName = videoMapName[videoKey];
-    const videoDirValue = videoMapDir[videoKey];
+    let videoDirValue = videoMapDir[videoKey];
+    const videoDirValueOG = videoDirValue;
+
     let videoLink = videoMap[videoKey];
+    const videoLinkOG = videoLink;
+
     let videoPath = '';
+    let videoFileName = '';
+    let videoVariantName = '';
+    let paramKey = '';
 
-    let videoFileName = currentSeason;
+    const videoKeyIncludesIntro = videoVariants.includes(videoKeyOG) && videoKeyOG === lIntro;
+    const videoKeyIncludesIntroVariant = introVideos.includes(videoKeyOG) && videoKeyIncludesIntro == true;
 
-    if (seasonalVideos.includes(videoKeyOG)) {
-        videoFileName += `_${videoLink}`;
+    const videoKeyIncludesOutro = videoVariants.includes(videoKeyOG) && videoKeyOG === lOutro;
+    const videoKeyIncludesOutroVariant = outroVideos.includes(videoKeyOG) && videoKeyIncludesOutro == true;
+
+    const videoKeyIncludesBrbVid = brbVideos.includes(videoKeyOG);
+    const videoKeyIncludesSeasonVariants = seasonNames.includes(videoVariantOG);
+
+    const videoKeyIncludesCtaVid = videoTypes.includes(videoKeyOG) && videoKeyOG === lCTA;
+    console.log(`videoKeyIncludesCtaVid:`, videoKeyIncludesCtaVid);
+
+    const videoKeyIncludesVidVariants = videoVariants.includes(videoVariantOG);
+    console.log(`Does the "${videoKeyOG}" Video Variant Exist:`, videoKeyIncludesVidVariants);
+
+    const videoVariantExists = videoTypes.includes(videoKeyOG);
+    console.log(`${paramMapName[videoVariantKN]} Exists:`, videoVariantExists);
+
+    const videoKeyIncludesDefaultOBS = videoKeyOG === lDefaultOBS;
+    console.log(`videoKeyIncludesDefaultOBS:`, videoKeyIncludesDefaultOBS);
+
+    let selectedVideos = '';
+
+    if (videoVariantExists === true) {
+        paramKey = `${videoVariantKN}`;
+        videoVariantName = paramKeyName[paramKey];
+        console.log(`${videoVariantName}:`, videoVariant);
+        videoFileName = videoVariant;
     }
 
-    const celebrationValue = true;
-    if (celebrationValue === true) {
-        const isCelebrationTime = celebrationValue;
-        console.log(`Celebration Time: ${isCelebrationTime}`);
+    if (videoKeyIncludesIntroVariant === true) {
+        selectedVideos = introVideos;
+        videoFileName = videoKey;
 
+        console.log(`videoVariant: "${videoVariant}"`);
+        console.log(`videoFileName: "${videoFileName}"`);
+        console.log(`videoLink: "${videoLink}"`);
+        console.log(`videoDirValue: "${videoDirValue}"`);
+
+        if (videoKeyIncludesVidVariants === true) {
+            videoDirValue += `${videoVariant}/`;
+            videoFileName = `${videoLink}_${videoVariant}`;
+        }
+    } else if (videoKeyIncludesOutroVariant === true) {
+        selectedVideos = outroVideos;
+        videoFileName = videoKey;
+
+        console.log(`videoVariant: "${videoVariant}"`);
+        console.log(`videoFileName: "${videoFileName}"`);
+        console.log(`videoLink: "${videoLink}"`);
+        console.log(`videoDirValue: "${videoDirValue}"`);
+
+        if (videoKeyIncludesVidVariants === true) {
+            videoDirValue += `${videoVariant}/`;
+            videoFileName = `${videoLink}_${videoVariant}`;
+        }
+    } else if (videoKeyIncludesBrbVid === true) {
+        selectedVideos = brbVideos;
+
+        if (brbVideos.includes(videoKeyOG)) {
+            videoFileName += `_${videoLink}`;
+        }
+    } else if (videoKeyIncludesCtaVid === true) {
+        selectedVideos = ctaVideoNames;
+        console.log(`Pre += videoFileName: "${videoFileName}"`);
+        videoFileName = videoKey;
+
+        console.log(`videoVariant: "${videoVariant}"`);
+        console.log(`videoFileName: "${videoFileName}"`);
+        console.log(`videoLink: "${videoLink}"`);
+        console.log(`videoDirValue: "${videoDirValue}"`);
+
+        if (videoKeyIncludesVidVariants === true) {
+            videoDirValue += `${videoVariant}/`;
+            videoFileName = `${videoLink}_${videoVariant}`;
+        }
+    } else if (videoKeyIncludesSeasonVariants === true) {
+        let currentSeason = videoVariantOG;
+        let seasonName = paramKeyName[currentSeason];
+        console.log(`Current Season: "(${currentSeason}) ${seasonName}"`);
+
+        selectedVideos = seasonalVideos;
+        videoFileName = currentSeason;
+
+        if (videoKeyIncludesVidVariants === true) {
+            videoFileName += `_${videoLinkOG}`;
+        }
+    } else if (videoKeyIncludesDefaultOBS === true) {
+        selectedVideos = videoOthers;
+
+        console.log(`videoDirValue: "${videoDirValue}"`);
+
+        videoFileName = videoLink;
+        console.log(`videoFileName: "${videoFileName}"`);
+    } else {
+        selectedVideos = `${lNone}`;
+    }
+    console.log(`Selected Videos: "${selectedVideos}"`);
+
+    if (videoKeyOG !== videoKey) {
+        console.log(`Video Key: "${videoKey}"`);
+    }
+
+    if (isCelebrationTime === true) {
         if (celebrationVideos.includes(videoKeyOG)) {
             videoFileName += '_celebration';
         }
+    }
+    console.log(`${paramMapName[isCelebrationTimeKN]}: ${isCelebrationTime}`);
+
+    console.log('Video File Name:', `"${videoFileName}"`);
+
+    if (videoDirValueOG !== videoDirValue) {
+        console.log('(OG) Video Directory:', `"${videoDirValueOG}"`);
+    }
+    console.log('Video Directory:', `"${videoDirValue}"`);
+
+
+    if (videoLinkOG !== videoLink) {
+        console.log('(OG) Video Link:', `"${videoLinkOG}"`);
+    }
+    console.log('Video Link:', `"${videoLink}"`);
+
+    console.log(`videoFileName: "${videoFileName}"`);
+
+    if (videoKeyIncludesDefaultOBS === false) {
+        videoPath += videoDirValue + videoFileName
+        console.log(`videoPath: "${videoPath}"`);
+
+        if (videoSource && videoSource.src) {
+            rootUrl.search = '';
+            rootUrl.hash = '';
+
+            videoSource.src = rootUrl.toString();
+
+        } else if (videoSourceMP4 && videoSourceMP4.src) {
+            rootUrl.search = '';
+            rootUrl.hash = '';
+
+            videoSourceMP4.src = rootUrl.toString();
+        } else if (videoSourceMOV && videoSourceMOV.src) {
+            rootUrl.search = '';
+            rootUrl.hash = '';
+
+            videoSourceMOV.src = rootUrl.toString();
+        } else if (videoSourceWebM && videoSourceWebM.src) {
+            rootUrl.search = '';
+            rootUrl.hash = '';
+
+            videoSourceWebM.src = rootUrl.toString();
+        }
+
+        const endsWithSlashF = videoSource.src.endsWith(`${cSlashF}`); // F = Forward
+        console.log(`Video Source SRC Ends with "${cSlashF}":`, endsWithSlashF);
+
+        if (endsWithSlashF === false) {
+            videoSource.src += `/`;
+        }
+        videoSource.src += `${videoPath}.${fileExtType}`;
+
+        console.log('Video swapped to:', videoName);
+        console.log(`(${fileExtType}) "${videoName}" URL:`, videoSource.src);
+
+        videoElement.load(); // Reloads the video player with the new source
+
     } else {
-        const isCelebrationTime = celebrationValue;
-        console.log(`Celebration Time: ${isCelebrationTime}`);
+        videoPath = videoDirValue + videoFileName
+        console.log(`videoPath: "${videoPath}"`);
+
+        console.log(`Loading this URL is not supported: "${videoPath}"`);
     }
-
-    videoPath += videoDirValue + videoFileName
-
-    console.log(`rootUrl:`, rootUrl);
-
-    if (videoSourceMP4 && videoSourceMP4.src) {
-        rootUrl.search = '';
-        rootUrl.hash = '';
-
-        videoSourceMP4.src = rootUrl.toString();
-    }
-
-    if (videoSourceWebM && videoSourceWebM.src) {
-        rootUrl.search = '';
-        rootUrl.hash = '';
-
-        videoSourceWebM.src = rootUrl.toString();
-    }
-
-    videoSourceMP4.src += `/${videoPath}.mp4`;
-    videoSourceWebM.src += `/${videoPath}.webm`;
-
-    console.log('Video swapped to:', videoName);
-    console.log(`(MP4) "${videoName}" URL:`, videoSourceMP4.src);
-    console.log(`(WebM) "${videoName}" URL:`, videoSourceWebM.src);
-
-    videoElement.load(); // Reloads the video player with the new source
 }
 
 const toggleFooter = urlParams.get('want_footer') || '1'; // Toggles On/Off the footer visibility using either the numbers "1" ("ON") or "0" (OFF)
